@@ -1,0 +1,10 @@
+﻿.env
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore all data files
+data/*
+
+# Keep the SQLite database
+!data/market_data.db
