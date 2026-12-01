@@ -13,7 +13,8 @@ Market Breadth Radar Vietnam là ứng dụng phân tích thị trường chứn
 
 ## 2. Yêu cầu trước khi cài đặt
 
-# Tải dữ liệu có thể mất khá nhiều thời gian, có thể truy cập trực tiếp link sau để xem sản phẩm
+# Tải dữ liệu có thể mất khá nhiều thời gian, có thể truy cập trực tiếp link sau để xem sản phẩm: 
+https://marketbreadthradar-hhzrb5as2uc2ytfoanzkwh.streamlit.app/
 
 Trước khi bắt đầu, máy tính cần có:
 
