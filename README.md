@@ -13,6 +13,8 @@ Market Breadth Radar Vietnam là ứng dụng phân tích thị trường chứn
 
 ## 2. Yêu cầu trước khi cài đặt
 
+# Tải dữ liệu có thể mất khá nhiều thời gian, có thể truy cập trực tiếp link sau để xem sản phẩm
+
 Trước khi bắt đầu, máy tính cần có:
 
 | Thành phần | Yêu cầu |
@@ -47,21 +49,19 @@ py -3.12 --version
 
 ## 3. Tải mã nguồn dự án về máy tính
 
-Nếu đây là lần đầu tải dự án về máy, sử dụng lệnh `git clone`:
+Nhập lệnh sau vào terminal:
+git clone https://github.com/votynhi2020-byte/Market_Breadth_Radar.git
+
+Thấy xuất hiện các dòng (Resolving deltas: 100% (1/1), done.
+Updating files: 100% (32/32), done) mà chuột vẫn đứng yên chưa nhảy dòng thì nhập lệnh như sau:
+ctrl + C: ngắt dòng
 
 ```powershell
-git clone <GITHUB_REPOSITORY_URL>
-```
+git pull origin main
+git lfs pull
+--> đợi máy tải dữ liệu về (khoảng 10-20 phút)
 
-Thay `<GITHUB_REPOSITORY_URL>` bằng địa chỉ GitHub thực tế của dự án.
-
-Nếu máy tính đã có thư mục dự án và muốn lấy phiên bản mã nguồn mới nhất, sử dụng:
-
-```powershell
-cd Market_Breadth_Radar
-git pull
-```
-
+Mở mục data nếu thấy file market_data.db thì dữ liệu đã tải thành công
 ## 4. Mở dự án bằng Visual Studio Code
 
 Sau khi tải mã nguồn thành công, di chuyển vào thư mục dự án:
@@ -77,7 +77,7 @@ Môi trường ảo giúp quản lý các thư viện riêng cho dự án, trán
 Tại Terminal của Visual Studio Code, chạy:
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv 
 ```
 
 Sau khi tạo thành công, thư mục `.venv` sẽ xuất hiện trong thư mục dự án.
@@ -100,6 +100,10 @@ Khi môi trường ảo đã được kích hoạt, cập nhật pip:
 ```powershell
 python -m pip install --upgrade pip
 ```
+--> nếu lỗi chạy lệnh 
+```powershell
+python -m ensurepip --upgrade 
+--> sau đó chạy lại lệnh phía trên
 
 Chạy lệnh:
 
@@ -115,27 +119,7 @@ Tạo file .env ở thư mục gốc gổm nội dung sau:
 SSI_API_KEY=" API_KEY SSI của bạn"
 SSI_API_SECRET= :API_SECRET của bạn"
 
-## 8. Chuẩn bị cơ sở dữ liệu
-
-Dự án sử dụng SQLite để lưu trữ dữ liệu lịch sử và kết quả phân tích.
-
-Cơ sở dữ liệu được lưu tại:
-
-```text
-data/market_data.db
-```
-
-**Trường hợp đã có cơ sở dữ liệu đi kèm dự án:**
-
-Kiểm tra thư mục `data` và bảo đảm tệp `market_data.db` đã có mặt.
-
-**Trường hợp chưa có cơ sở dữ liệu:**
-
-Cần thực hiện quy trình khởi tạo và thu thập dữ liệu theo các mô-đun của dự án. Chương trình cần kết nối được với SSI API để lấy danh sách chứng khoán và dữ liệu lịch sử trước khi có thể hiển thị đầy đủ các kết quả phân tích.
-
-Không tự tạo một tệp SQLite rỗng rồi xem đó là cơ sở dữ liệu đã sẵn sàng, vì các bảng và dữ liệu cần thiết phải được khởi tạo theo cấu trúc mà chương trình sử dụng.
-
-## 9. Khởi chạy ứng dụng
+## 8. Khởi chạy ứng dụng
 
 Sau khi hoàn tất các bước cài đặt, cấu hình API và chuẩn bị cơ sở dữ liệu, bảo đảm Terminal vẫn đang ở thư mục gốc dự án và môi trường ảo đã được kích hoạt.
 
@@ -157,7 +141,7 @@ http://localhost:8501
 
 Giao diện Market Breadth Radar Vietnam sẽ được hiển thị trên trình duyệt.
 
-## 10. Cập nhật dữ liệu và sử dụng ứng dụng
+## 9. Cập nhật dữ liệu và sử dụng ứng dụng
 
 Khi ứng dụng được mở, hệ thống thực hiện kiểm tra và cập nhật dữ liệu còn thiếu đến phiên giao dịch gần nhất có sẵn từ SSI theo quy trình được triển khai trong dự án.
 
@@ -175,7 +159,7 @@ Người sử dụng có thể lựa chọn các khu vực chức năng trên gi
 - **Dữ liệu:** Kiểm tra thông tin và tình trạng cập nhật dữ liệu.
 - **Hướng dẫn sử dụng:** Tra cứu ý nghĩa các chỉ tiêu và cách đọc kết quả.
 
-## 11. Tắt ứng dụng
+## 10. Tắt ứng dụng
 
 Khi muốn dừng chương trình, quay lại cửa sổ PowerShell hoặc Terminal đang chạy Streamlit và nhấn:
 
